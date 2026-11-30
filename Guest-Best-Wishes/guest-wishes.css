@@ -378,6 +378,7 @@
   }
   .gbw-shell {
     width: min(760px, calc(100% - 24px));
+    min-width: 0;
     margin: auto;
     padding: 18px 0 22px;
   }
@@ -446,7 +447,8 @@
   .gbw-flower { width: 56px; height: 56px; }
   .gbw-flower-tl { left: 18px; top: 18px; }
   .gbw-flower-br { right: 18px; bottom: 18px; }
-  .gbw-controls { gap: 4px; padding-top: 2px; }
+  .gbw-dots { display: none; }
+  .gbw-controls { gap: 0; padding-top: 2px; }
   .gbw-page::before { inset: 10px; }
   .gbw-page::after { inset: 16px; }
 }
