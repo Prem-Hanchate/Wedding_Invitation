@@ -371,27 +371,99 @@
 @keyframes gbw-shimmer { 0%,20% { left:-140%; } 55%,100% { left:140%; } }
 
 @media (max-width: 700px) {
-  .gbw-shell { width: calc(100% - 28px); padding-top: 26px; }
-  .gbw-welcome { grid-template-columns: 44px 1fr 44px; min-height: 100px; }
-  .gbw-diya { width: 38px; height: 26px; }
-  .gbw-diya::after { width: 44px; }
-  .gbw-diya span { bottom: 18px; width: 8px; height: 16px; }
-  .gbw-kicker { font-size: 8px; letter-spacing:.24em; }
-  .gbw-kicker span { width: 20px; }
-  .gbw-heading h1 { font-size: clamp(36px, 12vw, 50px); }
-  .gbw-subtitle { font-size: 13px; }
-  .gbw-carousel { height: 51svh; min-height: 370px; }
-  .gbw-card, .gbw-empty { inset: 8px 48px; }
-  .gbw-side { width: 48px; }
-  .gbw-side-left { left:48px; }.gbw-side-right { right:48px; }
+  .gbw-page {
+    overflow-x: hidden;
+    overflow-y: auto;
+    place-items: start center;
+  }
+  .gbw-shell {
+    width: calc(100% - 24px);
+    margin: auto;
+    padding: 18px 0 22px;
+  }
+  .gbw-welcome {
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    min-height: 96px;
+    margin-bottom: 8px;
+  }
+  .gbw-diya { width: 34px; height: 24px; }
+  .gbw-diya::after { width: 40px; }
+  .gbw-diya span { bottom: 17px; width: 8px; height: 15px; }
+  .gbw-kicker { gap: 7px; font-size: 8px; letter-spacing: .2em; }
+  .gbw-kicker span { width: 15px; }
+  .gbw-heading h1 { font-size: clamp(35px, 10.5vw, 46px); }
+  .gbw-heading h1 em { font-size: .68em; letter-spacing: .06em; }
+  .gbw-subtitle { margin-top: 7px; font-size: 12px; letter-spacing: .04em; }
+  .gbw-counter { height: 30px; }
+  .gbw-carousel {
+    height: clamp(390px, 53vh, 500px);
+    height: clamp(390px, 53svh, 500px);
+    min-height: 390px;
+  }
+  .gbw-card,
+  .gbw-empty { inset: 8px 34px; }
+  .gbw-side {
+    top: 8px;
+    bottom: 8px;
+    width: 34px;
+  }
+  .gbw-side-left { left: 34px; }
+  .gbw-side-right { right: 34px; }
+  .gbw-arrow { width: 42px; height: 42px; }
+  .gbw-arrow-prev { left: 0; }
+  .gbw-arrow-next { right: 0; }
+  .gbw-card blockquote { inset: 58px 8% 78px; }
+  .gbw-card blockquote p {
+    font-size: clamp(17px, 4.7vw, 21px);
+    line-height: 1.48;
+    font-weight: 500;
+  }
+  .gbw-card.gbw-message-medium blockquote p {
+    max-height: 100%;
+    overflow-y: auto;
+    font-size: clamp(16px, 4.3vw, 19px);
+    line-height: 1.42;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .gbw-card.gbw-message-long blockquote p {
+    max-height: 100%;
+    padding: 2px 6px;
+    font-size: clamp(15px, 4vw, 17px);
+    line-height: 1.45;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .gbw-signature {
+    bottom: 43px;
+    gap: 8px;
+  }
+  .gbw-signature h2 { font-size: clamp(18px, 5vw, 22px); }
+  .gbw-quote { font-size: 58px; }
+  .gbw-quote-open { left: -4%; }
+  .gbw-quote-close { right: -4%; }
+  .gbw-ornament { width: 46%; }
+  .gbw-flower { width: 56px; height: 56px; }
+  .gbw-flower-tl { left: 18px; top: 18px; }
+  .gbw-flower-br { right: 18px; bottom: 18px; }
+  .gbw-controls { gap: 4px; padding-top: 2px; }
+  .gbw-page::before { inset: 10px; }
+  .gbw-page::after { inset: 16px; }
+}
+
+@media (max-width: 360px) {
+  .gbw-shell { width: calc(100% - 20px); }
+  .gbw-welcome { grid-template-columns: 30px minmax(0, 1fr) 30px; }
+  .gbw-diya { width: 28px; }
+  .gbw-diya::after { width: 34px; }
+  .gbw-kicker { letter-spacing: .14em; }
+  .gbw-kicker span { width: 10px; }
+  .gbw-card,
+  .gbw-empty { right: 30px; left: 30px; }
+  .gbw-side { width: 30px; }
+  .gbw-side-left { left: 30px; }
+  .gbw-side-right { right: 30px; }
   .gbw-arrow { width: 38px; height: 38px; }
-  .gbw-arrow-prev { left: 2px; }.gbw-arrow-next { right: 2px; }
-  .gbw-card blockquote { inset: 62px 9% 82px; }
-  .gbw-card blockquote p { font-size: clamp(18px, 5.5vw, 24px); }
-  .gbw-signature { bottom: 45px; gap: 8px; }
-  .gbw-quote { font-size: 62px; }
-  .gbw-quote-open { left:-4%; }.gbw-quote-close { right:-4%; }
-  .gbw-page::before { inset:10px; }.gbw-page::after { inset:16px; }
 }
 
 @media (max-height: 650px) and (orientation: landscape) {
