@@ -370,14 +370,14 @@
 @keyframes gbw-petal { to { transform: translate3d(110px, 105svh, 0) rotate(560deg); } }
 @keyframes gbw-shimmer { 0%,20% { left:-140%; } 55%,100% { left:140%; } }
 
-@media (max-width: 900px) {
+@media (max-width: 900px), (pointer: coarse) {
   .gbw-page {
     overflow-x: hidden;
     overflow-y: auto;
     place-items: start center;
   }
   .gbw-shell {
-    width: calc(100% - 24px);
+    width: min(760px, calc(100% - 24px));
     margin: auto;
     padding: 18px 0 22px;
   }
