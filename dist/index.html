@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/_astro/index.Cq14UGSE.css"></head>
+  <link rel="stylesheet" href="/_astro/index.eCZHz2c7.css"></head>
   <body>
     <section class="envelope-intro" id="portalIntro" aria-label="Tap to open your invitation">
   <div class="envelope-spark-layer" aria-hidden="true">
@@ -249,17 +249,16 @@
   <div class="section-inner">
     <p class="section-label">Words from the heart</p>
     <h2 id="wishesTitle">Guest <em>wishes.</em></h2>
-    <form class="wishes-form" action="https://formspree.io/f/mbgjydjz" method="POST" data-wishes-form>
-      <input type="hidden" name="_subject" value="Wedding guest wish">
-      <label>Your name<input name="name" type="text" autocomplete="name" required placeholder="Your name"></label>
-      <label>Your message<textarea name="message" rows="3" maxlength="240" required placeholder="Leave a little love"></textarea></label>
+    <form class="wishes-form" action="https://docs.google.com/forms/d/e/1FAIpQLSd2c63hBWnjh-GBGNqF-clV1gon774PTdThBIyb1ZLorXzBRA/formResponse" method="POST" data-wishes-form>
+      <label>Your name<input name="entry.877086558" type="text" autocomplete="name" required placeholder="Your name"></label>
+      <label>Your message<textarea name="entry.1498135098" rows="3" maxlength="240" required placeholder="Leave a little love"></textarea></label>
       <button class="feature-button" type="submit">Leave a wish</button>
       <p class="form-status" data-wishes-status aria-live="polite"></p>
     </form>
     <div class="wishes-list" id="wishesList" aria-live="polite"></div>
   </div>
 </section>
-<script type="module">(()=>{const s=document.querySelector("[data-wishes-form]"),n=document.getElementById("wishesList"),t=document.querySelector("[data-wishes-status]");if(!s||!n||!t)return;const a="wedding-guest-wishes",o=()=>{try{return JSON.parse(localStorage.getItem(a)||"[]").slice(0,12)}catch{return[]}},c=()=>{n.replaceChildren(...o().map(r=>{const e=document.createElement("article");return e.className="wish-item",e.innerHTML="<strong></strong><p></p>",e.querySelector("strong").textContent=r.name,e.querySelector("p").textContent=r.message,e}))};c(),s.addEventListener("submit",async r=>{r.preventDefault();const e=new FormData(s),l={name:String(e.get("name")).trim(),message:String(e.get("message")).trim(),createdAt:Date.now()};if(s.action.includes("REPLACE_WITH_FORM_ID")){t.textContent="Add your Formspree form ID to enable wishes.",t.className="form-status error";return}const i=s.querySelector("[type=submit]");i.disabled=!0,t.textContent="Sending your wish...";try{if(!(await fetch(s.action,{method:"POST",body:e,headers:{Accept:"application/json"}})).ok)throw new Error("Request failed");localStorage.setItem(a,JSON.stringify([l,...o()].slice(0,12))),s.reset(),c(),t.textContent="Your wish has been added.",t.className="form-status success"}catch{t.textContent="We couldn't send that yet. Please try again.",t.className="form-status error"}finally{i.disabled=!1}})})();</script>
+<script type="module">(()=>{const t=document.querySelector("[data-wishes-form]"),o=document.getElementById("wishesList"),s=document.querySelector("[data-wishes-status]");if(!t||!o||!s)return;const c="wedding-guest-wishes",i=()=>{try{return JSON.parse(localStorage.getItem(c)||"[]").slice(0,12)}catch{return[]}},d=()=>{o.replaceChildren(...i().map(n=>{const e=document.createElement("article");return e.className="wish-item",e.innerHTML="<strong></strong><p></p>",e.querySelector("strong").textContent=n.name,e.querySelector("p").textContent=n.message,e}))};d(),t.addEventListener("submit",async n=>{n.preventDefault();const e=new FormData(t),r={name:String(e.get("entry.877086558")).trim(),message:String(e.get("entry.1498135098")).trim(),createdAt:Date.now()},m=t.querySelector("[type=submit]");m.disabled=!0,s.textContent="Sending your wish...";try{const a=new FormData;a.append("entry.877086558",r.name),a.append("entry.1498135098",r.message),await fetch(t.action,{method:"POST",mode:"no-cors",body:a}),localStorage.setItem(c,JSON.stringify([r,...i()].slice(0,12))),t.reset(),t.hidden=!0,d(),s.textContent="Your wish has been added.",s.className="form-status success"}catch{s.textContent="We couldn't send that yet. Please try again.",s.className="form-status error"}finally{m.disabled=!1}})})();</script>
 
       <footer>
         <!-- animated bride & groom walking together -->
@@ -281,6 +280,6 @@
         <img class="footer-flourish" src="/_astro/toran-garland.DwdXPgta.svg" alt="" aria-hidden="true" style="transform:scaleY(-1)">
       </footer>
     </main>
-    <script type="module" src="/_astro/index.astro_astro_type_script_index_0_lang.CzFqh2ho.js"></script>
+    <script type="module" src="/_astro/index.astro_astro_type_script_index_0_lang.VYyL2vew.js"></script>
     <script type="module">"serviceWorker"in navigator&&window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js"));</script>
   </body></html>
