@@ -10,10 +10,24 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = new FormData(form);
-    const wish = { name: String(data.get("name")).trim(), message: String(data.get("message")).trim(), createdAt: Date.now() };
-    if (form.action.includes("REPLACE_WITH_FORM_ID")) { status.textContent = "Add your Formspree form ID to enable wishes."; status.className = "form-status error"; return; }
+    const wish = {
+      name: String(data.get("entry.877086558")).trim(),
+      message: String(data.get("entry.1498135098")).trim(),
+      createdAt: Date.now()
+    };
     const submit = form.querySelector("[type=submit]"); submit.disabled = true; status.textContent = "Sending your wish...";
-    try { const response = await fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } }); if (!response.ok) throw new Error("Request failed"); localStorage.setItem(key, JSON.stringify([wish, ...read()].slice(0, 12))); form.reset(); render(); status.textContent = "Your wish has been added."; status.className = "form-status success"; }
+    try {
+      const googleFormData = new FormData();
+      googleFormData.append("entry.877086558", wish.name);
+      googleFormData.append("entry.1498135098", wish.message);
+      await fetch(form.action, { method: "POST", mode: "no-cors", body: googleFormData });
+      localStorage.setItem(key, JSON.stringify([wish, ...read()].slice(0, 12)));
+      form.reset();
+      form.hidden = true;
+      render();
+      status.textContent = "Your wish has been added.";
+      status.className = "form-status success";
+    }
     catch { status.textContent = "We couldn't send that yet. Please try again."; status.className = "form-status error"; }
     finally { submit.disabled = false; }
   });

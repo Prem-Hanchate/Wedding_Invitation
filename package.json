@@ -5,8 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "predev": "npm run wishes:sync",
     "build": "astro build",
-    "preview": "astro preview"
+    "prebuild": "npm run wishes:sync",
+    "preview": "astro preview",
+    "wishes:sync": "python Guest-Best-Wishes/scripts/sync_wishes.py",
+    "wishes:watch": "python Guest-Best-Wishes/scripts/sync_wishes.py --watch"
   },
   "dependencies": {
     "@astrojs/vercel": "^8.2.0",
