@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "predev": "npm run wishes:sync",
+    "predev": "node Guest-Best-Wishes/scripts/sync-wishes.mjs",
     "build": "astro build",
-    "prebuild": "npm run wishes:sync",
+    "prebuild": "node Guest-Best-Wishes/scripts/sync-wishes.mjs",
     "preview": "astro preview",
-    "wishes:sync": "python Guest-Best-Wishes/scripts/sync_wishes.py",
-    "wishes:watch": "python Guest-Best-Wishes/scripts/sync_wishes.py --watch"
+    "wishes:sync": "node Guest-Best-Wishes/scripts/sync-wishes.mjs",
+    "wishes:watch": "node Guest-Best-Wishes/scripts/sync-wishes.mjs --watch"
   },
   "dependencies": {
     "@astrojs/vercel": "^8.2.0",
